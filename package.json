@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "optimize-assets": "node scripts/optimize-assets.mjs",
     "qr": "node scripts/generate-qr.mjs"
   },
   "devDependencies": {

@@ -382,6 +382,14 @@ body.is-dark .brand-emblem {
   padding: 96px 26px 72px;
 }
 
+/* Skip painting offscreen stages until near viewport */
+.stage-invitation,
+.stage-sounds,
+.stage-close {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120dvh;
+}
+
 .stage-inner {
   position: relative;
   z-index: 3;
@@ -404,11 +412,10 @@ body.is-dark .brand-emblem {
   overflow: hidden;
 }
 
-.portal-filter-defs {
+.portal-backdrop > picture {
   position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+  inset: 0;
+  display: block;
 }
 
 .portal-image {
@@ -417,65 +424,79 @@ body.is-dark .brand-emblem {
   object-fit: cover;
   object-position: center 24%;
   opacity: 0;
-  transform: scale(1.1);
-  filter: brightness(0.35) saturate(0.7) url(#heat-haze);
-  will-change: filter, transform, opacity;
+  transform: scale(1.08);
+  /* No SVG displacement — unreliable on iOS; heat comes from overlay layers */
+  filter: brightness(0.42) saturate(0.85) contrast(1.05);
 }
 
-/* Rising heat-gas shimmer — like looking through fire air */
+/* Rising heat-gas shimmer — works on mobile without SVG filters */
 .portal-heatwave {
   position: absolute;
-  inset: -6% -4%;
+  inset: -8% -6%;
   z-index: 1;
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(ellipse 70% 40% at 35% 70%, rgba(255, 170, 70, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 45% at 68% 55%, rgba(232, 93, 4, 0.16) 0%, transparent 72%),
-    radial-gradient(ellipse 90% 50% at 50% 85%, rgba(245, 166, 35, 0.22) 0%, transparent 68%),
+    radial-gradient(ellipse 80% 48% at 40% 72%, rgba(255, 170, 70, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 52% at 70% 58%, rgba(232, 93, 4, 0.34) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 55% at 50% 88%, rgba(245, 166, 35, 0.4) 0%, transparent 70%),
     linear-gradient(
       180deg,
       transparent 0%,
-      rgba(255, 140, 40, 0.05) 35%,
-      rgba(232, 93, 4, 0.1) 62%,
-      rgba(60, 20, 4, 0.18) 100%
+      rgba(255, 140, 40, 0.1) 32%,
+      rgba(232, 93, 4, 0.18) 58%,
+      rgba(60, 20, 4, 0.24) 100%
     );
   mix-blend-mode: screen;
-  filter: blur(18px) contrast(1.08);
-  animation: heatGasDrift 7.5s ease-in-out infinite alternate;
   transform-origin: 50% 100%;
+  transform: translateZ(0);
+}
+
+/* Horizontal heat ripples — the “looking through fire gas” shimmer */
+.portal-heat-ripples {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 9px,
+    rgba(255, 200, 120, 0.07) 10px,
+    rgba(255, 120, 30, 0.14) 12px,
+    transparent 15px,
+    transparent 26px
+  );
+  background-size: 100% 52px;
+  mix-blend-mode: screen;
+  transform: translateZ(0);
 }
 
 /* Filmic dust / ash in the air */
 .portal-dust {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   opacity: 0;
   background-image:
-    radial-gradient(1px 1px at 12% 28%, rgba(255, 242, 214, 0.55) 0%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 38% 62%, rgba(245, 166, 35, 0.4) 0%, transparent 100%),
-    radial-gradient(1px 1px at 71% 41%, rgba(255, 242, 214, 0.45) 0%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 84% 73%, rgba(232, 93, 4, 0.35) 0%, transparent 100%),
-    radial-gradient(1px 1px at 22% 81%, rgba(255, 200, 120, 0.35) 0%, transparent 100%),
-    radial-gradient(1px 1px at 55% 18%, rgba(255, 242, 214, 0.4) 0%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 46% 48%, rgba(245, 166, 35, 0.3) 0%, transparent 100%),
-    radial-gradient(1px 1px at 63% 88%, rgba(255, 242, 214, 0.32) 0%, transparent 100%),
-    repeating-radial-gradient(
-      circle at 30% 40%,
-      rgba(255, 242, 214, 0.035) 0 0.5px,
-      transparent 0.6px 3px
-    );
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 180px 180px;
+    radial-gradient(1.5px 1.5px at 12% 28%, rgba(255, 242, 214, 0.7) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 38% 62%, rgba(245, 166, 35, 0.55) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 71% 41%, rgba(255, 242, 214, 0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 84% 73%, rgba(232, 93, 4, 0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 81%, rgba(255, 200, 120, 0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 18%, rgba(255, 242, 214, 0.55) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 46% 48%, rgba(245, 166, 35, 0.45) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 63% 88%, rgba(255, 242, 214, 0.45) 0%, transparent 100%);
+  background-size: 100% 100%;
   mix-blend-mode: screen;
-  animation: dustFloat 14s linear infinite;
 }
 
 .portal-scrim {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   opacity: 0;
   background:
     radial-gradient(ellipse 85% 70% at 50% 40%, transparent 30%, rgba(7, 5, 4, 0.28) 100%),
@@ -495,7 +516,7 @@ body.is-dark .brand-emblem {
   right: -40px;
   bottom: 130px;
   height: 220px;
-  z-index: 3;
+  z-index: 4;
   opacity: 0;
   transform: scale(0.72);
   background: radial-gradient(
@@ -508,25 +529,41 @@ body.is-dark .brand-emblem {
 
 @keyframes heatGasDrift {
   0% {
-    transform: translateY(4%) scaleY(1) scaleX(1.02);
-    filter: blur(16px) contrast(1.05) hue-rotate(-4deg);
+    transform: translate3d(0, 3%, 0) scale(1.02, 1);
+    opacity: 0.55;
   }
   50% {
-    transform: translateY(-2%) scaleY(1.06) scaleX(0.98);
-    filter: blur(22px) contrast(1.12) hue-rotate(3deg);
+    transform: translate3d(-1.5%, -2%, 0) scale(1.04, 1.05);
+    opacity: 0.82;
   }
   100% {
-    transform: translateY(-6%) scaleY(1.1) scaleX(1.03);
-    filter: blur(18px) contrast(1.08) hue-rotate(-2deg);
+    transform: translate3d(1.5%, -5%, 0) scale(1.03, 1.08);
+    opacity: 0.68;
+  }
+}
+
+@keyframes heatRipple {
+  0% {
+    background-position: 0 0;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.65;
+  }
+  100% {
+    background-position: 0 -52px;
+    opacity: 0.45;
   }
 }
 
 @keyframes dustFloat {
   0% {
-    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    opacity: 0.4;
   }
   100% {
-    background-position: 0 -28px, 0 18px, 0 -12px, 0 22px, 0 -16px, 0 10px, 0 -20px, 0 14px, 40px -30px;
+    background-position: 0 -24px, 0 16px, 0 -10px, 0 18px, 0 -14px, 0 8px, 0 -18px, 0 12px;
+    opacity: 0.55;
   }
 }
 
@@ -597,15 +634,21 @@ body.is-dark .brand-emblem {
 }
 
 .experience-flow.is-visible .portal-heatwave {
-  opacity: 0.7;
-  transition: opacity 1.15s ease 0.28s;
-  animation: heatGasDrift 7.5s ease-in-out 1.1s infinite alternate;
+  opacity: 0.75;
+  transition: opacity 1s ease 0.2s;
+  animation: heatGasDrift 6.5s ease-in-out 0.9s infinite alternate;
+}
+
+.experience-flow.is-visible .portal-heat-ripples {
+  opacity: 0.5;
+  transition: opacity 1.1s ease 0.35s;
+  animation: heatRipple 3.2s linear 1s infinite;
 }
 
 .experience-flow.is-visible .portal-dust {
-  opacity: 0.48;
-  transition: opacity 1.25s ease 0.4s;
-  animation: dustFloat 14s linear 1.2s infinite;
+  opacity: 0.5;
+  transition: opacity 1.1s ease 0.35s;
+  animation: dustFloat 12s linear 1s infinite;
 }
 
 .experience-flow.is-visible .portal-scrim {
@@ -635,17 +678,17 @@ body.is-dark .brand-emblem {
 @keyframes ignitePortal {
   0% {
     opacity: 0;
-    transform: scale(1.1);
-    filter: brightness(0.35) saturate(0.7) url(#heat-haze) contrast(0.95);
+    transform: scale(1.08);
+    filter: brightness(0.4) saturate(0.8);
   }
   55% {
     opacity: 1;
-    filter: brightness(1.05) saturate(1.08) url(#heat-haze) contrast(1.05);
+    filter: brightness(1.05) saturate(1.1);
   }
   100% {
     opacity: 0.96;
     transform: scale(1);
-    filter: brightness(0.92) saturate(1.12) url(#heat-haze) contrast(1.08);
+    filter: brightness(0.9) saturate(1.15) contrast(1.06);
   }
 }
 
@@ -746,17 +789,19 @@ body.is-dark .brand-emblem {
 
 .invite-beat {
   --heat: 0;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   font-size: clamp(21px, 6vw, 26px);
   font-weight: 700;
   line-height: 1.3;
   color: rgba(255, 242, 214, calc(0.2 + var(--heat) * 0.8));
   text-shadow:
-    0 0 calc(var(--heat) * 16px) rgba(255, 242, 214, calc(var(--heat) * 0.5)),
-    0 0 calc(var(--heat) * 40px) rgba(232, 93, 4, calc(var(--heat) * 0.65));
+    0 0 calc(2px + var(--heat) * 8px) rgba(255, 242, 214, calc(var(--heat) * 0.55)),
+    0 0 calc(8px + var(--heat) * 22px) rgba(232, 93, 4, calc(var(--heat) * 0.6));
   transform: translateY(calc((1 - var(--heat)) * 10px)) scale(calc(0.96 + var(--heat) * 0.04));
   opacity: calc(0.55 + var(--heat) * 0.45);
   transform-origin: left center;
-  will-change: color, transform, opacity;
 }
 
 .invite-beat.is-igniting {
@@ -806,21 +851,28 @@ body.is-dark .brand-emblem {
 
 .genre-beat {
   --heat: 0;
+  /* Shrink to text so glow hugs letters (full-width li made a box on mobile) */
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   font-family: var(--font-wide);
   font-size: clamp(28px, 8.8vw, 40px);
   font-weight: 900;
   letter-spacing: calc(0.03em + var(--heat) * 0.04em);
   text-transform: uppercase;
   line-height: 1.08;
-  padding: 8px 0;
-  color: rgba(255, 242, 214, calc(0.18 + var(--heat) * 0.82));
+  padding: 0.12em 0.2em;
+  color: rgba(255, 242, 214, calc(0.22 + var(--heat) * 0.78));
+  /* Soft radial glow via text-shadow only — no CSS filter (boxes on iOS) */
   text-shadow:
-    0 0 calc(var(--heat) * 16px) rgba(255, 242, 214, calc(var(--heat) * 0.75)),
-    0 0 calc(var(--heat) * 48px) rgba(245, 166, 35, calc(var(--heat) * 0.8));
-  transform: scale(calc(0.88 + var(--heat) * 0.14)) translateY(calc((1 - var(--heat)) * 8px));
-  filter: brightness(calc(0.7 + var(--heat) * 0.45));
-  opacity: calc(0.45 + var(--heat) * 0.55);
-  will-change: transform, color, filter, opacity;
+    0 0 calc(2px + var(--heat) * 6px) rgba(255, 242, 214, calc(var(--heat) * 0.9)),
+    0 0 calc(6px + var(--heat) * 14px) rgba(245, 166, 35, calc(var(--heat) * 0.75)),
+    0 0 calc(14px + var(--heat) * 28px) rgba(232, 93, 4, calc(var(--heat) * 0.55)),
+    0 0 calc(28px + var(--heat) * 40px) rgba(232, 93, 4, calc(var(--heat) * 0.28));
+  transform: scale(calc(0.9 + var(--heat) * 0.12)) translateY(calc((1 - var(--heat)) * 8px));
+  opacity: calc(0.5 + var(--heat) * 0.5);
+  -webkit-font-smoothing: antialiased;
 }
 
 .genre-beat[data-heat='hot'] {
@@ -840,29 +892,44 @@ body.is-dark .brand-emblem {
 
 @keyframes lineIgnite {
   0% {
-    filter: brightness(1.25);
+    opacity: 1;
+    text-shadow:
+      0 0 8px rgba(255, 242, 214, 0.95),
+      0 0 24px rgba(245, 166, 35, 0.85);
   }
   100% {
-    filter: brightness(1);
+    opacity: 1;
   }
 }
 
 @keyframes genreIgnite {
   0% {
-    filter: brightness(1.55);
+    text-shadow:
+      0 0 10px rgba(255, 242, 214, 1),
+      0 0 28px rgba(245, 166, 35, 0.95),
+      0 0 48px rgba(232, 93, 4, 0.7);
   }
   100% {
-    filter: brightness(1.15);
+    text-shadow:
+      0 0 8px rgba(255, 242, 214, 0.9),
+      0 0 20px rgba(245, 166, 35, 0.8),
+      0 0 42px rgba(232, 93, 4, 0.55);
   }
 }
 
 @keyframes genreHotPulse {
   0%,
   100% {
-    filter: brightness(1.12);
+    text-shadow:
+      0 0 8px rgba(255, 242, 214, 0.9),
+      0 0 20px rgba(245, 166, 35, 0.75),
+      0 0 42px rgba(232, 93, 4, 0.5);
   }
   50% {
-    filter: brightness(1.22);
+    text-shadow:
+      0 0 10px rgba(255, 242, 214, 1),
+      0 0 26px rgba(245, 166, 35, 0.9),
+      0 0 52px rgba(232, 93, 4, 0.65);
   }
 }
 
@@ -1076,6 +1143,16 @@ body.is-dark .brand-emblem {
 .stage-close.is-settled .payoff-backdrop {
   opacity: 1;
   transform: scale(1);
+}
+
+.payoff-backdrop > picture:has(.payoff-silhouette) {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.payoff-backdrop > picture:has(.payoff-face) {
+  display: contents;
 }
 
 .payoff-silhouette {
@@ -1485,6 +1562,7 @@ body.is-reduced-motion .experience-flow.is-visible .portal-image,
 body.is-reduced-motion .experience-flow.is-visible .portal-scrim,
 body.is-reduced-motion .experience-flow.is-visible .portal-flare,
 body.is-reduced-motion .experience-flow.is-visible .portal-heatwave,
+body.is-reduced-motion .experience-flow.is-visible .portal-heat-ripples,
 body.is-reduced-motion .experience-flow.is-visible .portal-dust,
 body.is-reduced-motion .experience-flow.is-visible .wordmark-wrap,
 body.is-reduced-motion .experience-flow.is-visible .ignition-sub,
@@ -1502,7 +1580,11 @@ body.is-reduced-motion .experience-flow.is-visible .portal-image {
 }
 
 body.is-reduced-motion .experience-flow.is-visible .portal-heatwave {
-  opacity: 0.35;
+  opacity: 0.4;
+}
+
+body.is-reduced-motion .experience-flow.is-visible .portal-heat-ripples {
+  opacity: 0.28;
 }
 
 body.is-reduced-motion .experience-flow.is-visible .portal-dust {
@@ -1539,6 +1621,7 @@ body.is-reduced-motion .stage-close.is-inview .close-heading {
   .experience-flow.is-visible .portal-scrim,
   .experience-flow.is-visible .portal-flare,
   .experience-flow.is-visible .portal-heatwave,
+  .experience-flow.is-visible .portal-heat-ripples,
   .experience-flow.is-visible .portal-dust,
   .experience-flow.is-visible .wordmark-wrap,
   .experience-flow.is-visible .ignition-sub,
@@ -1557,7 +1640,11 @@ body.is-reduced-motion .stage-close.is-inview .close-heading {
   }
 
   .experience-flow.is-visible .portal-heatwave {
-    opacity: 0.35;
+    opacity: 0.4;
+  }
+
+  .experience-flow.is-visible .portal-heat-ripples {
+    opacity: 0.28;
   }
 
   .experience-flow.is-visible .portal-dust {

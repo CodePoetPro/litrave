@@ -9,9 +9,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Unbounded:wght@800;900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Unbounded:wght@800;900&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="preload" as="image" href="/assets/portal-hanging-man.webp" type="image/webp" fetchpriority="high" />
     <style>
       /* Instant pitch-black first paint before stylesheets load */
       html, body {
@@ -79,44 +88,24 @@
       <!-- SCREEN 2: IGNITION (HANGING MAN PORTAL + CHROME WORDMARK) -->
       <section id="screen-ignition" class="stage stage-ignition" aria-label="LIT RAVE Ignition">
         <div class="portal-backdrop" aria-hidden="true">
-          <img
-            src="/assets/portal-hanging-man.jpg"
-            alt=""
-            class="portal-image"
-            decoding="async"
-          />
-          <!-- Heat-gas shimmer (vision through fire air, not flames) -->
+          <picture>
+            <source srcset="/assets/portal-hanging-man.webp" type="image/webp" />
+            <img
+              src="/assets/portal-hanging-man.jpg"
+              alt=""
+              class="portal-image"
+              width="800"
+              height="1000"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+          <!-- CSS-only heat-gas shimmer (mobile-safe; no SVG displacement) -->
           <div class="portal-heatwave"></div>
+          <div class="portal-heat-ripples"></div>
           <div class="portal-dust"></div>
           <div class="portal-scrim"></div>
           <div class="portal-flare"></div>
-          <svg class="portal-filter-defs" width="0" height="0" aria-hidden="true">
-            <defs>
-              <filter id="heat-haze" x="-8%" y="-8%" width="116%" height="116%">
-                <feTurbulence
-                  type="fractalNoise"
-                  baseFrequency="0.011 0.035"
-                  numOctaves="3"
-                  seed="7"
-                  result="noise"
-                >
-                  <animate
-                    attributeName="baseFrequency"
-                    values="0.011 0.035;0.016 0.048;0.009 0.03;0.011 0.035"
-                    dur="9s"
-                    repeatCount="indefinite"
-                  />
-                </feTurbulence>
-                <feDisplacementMap
-                  in="SourceGraphic"
-                  in2="noise"
-                  scale="14"
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                />
-              </filter>
-            </defs>
-          </svg>
         </div>
 
         <div class="ignition-content">
@@ -244,20 +233,30 @@
 
         <!-- Silhouette + Glowing Neon Face Payoff Backdrop (reveals after hold completes) -->
         <div class="payoff-backdrop" aria-hidden="true">
-          <img
-            src="/assets/silhouette-backlit.jpg"
-            alt=""
-            class="payoff-silhouette"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            src="/assets/neon-doodle-face.png"
-            alt=""
-            class="payoff-face"
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source srcset="/assets/silhouette-backlit.webp" type="image/webp" />
+            <img
+              src="/assets/silhouette-backlit.jpg"
+              alt=""
+              class="payoff-silhouette"
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <picture>
+            <source srcset="/assets/neon-doodle-face.webp" type="image/webp" />
+            <img
+              src="/assets/neon-doodle-face.png"
+              alt=""
+              class="payoff-face"
+              width="480"
+              height="352"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div class="payoff-scrim"></div>
         </div>
 

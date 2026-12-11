@@ -58,7 +58,8 @@ function bootstrap(): void {
   }
 
   const audio = new AudioEngine();
-  audio.preload();
+  // Defer fire SFX fetch until after first paint so images win the network
+  window.setTimeout(() => audio.preload(), 400);
   const spotify = new SpotifyTrack();
   const emberCanvas = new EmberCanvas(mustGet<HTMLCanvasElement>('ember-canvas'), config.reducedMotion);
 
@@ -137,13 +138,31 @@ function bootstrap(): void {
     onIgnite: revealExperience,
   });
 
+  const supportsWebp = (): boolean => {
+    try {
+      return document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp');
+    } catch {
+      return false;
+    }
+  };
+  const webp = supportsWebp();
   const preload = (src: string): void => {
     const img = new Image();
+    img.decoding = 'async';
     img.src = src;
   };
-  preload('/assets/portal-hanging-man.jpg');
-  preload('/assets/silhouette-backlit.jpg');
-  preload('/assets/neon-doodle-face.png');
+  // Portal already preloaded in <head>; warm later stages after idle
+  const warmLater = (): void => {
+    preload(webp ? '/assets/silhouette-backlit.webp' : '/assets/silhouette-backlit.jpg');
+    preload(webp ? '/assets/neon-doodle-face.webp' : '/assets/neon-doodle-face.png');
+  };
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number })
+    .requestIdleCallback;
+  if (typeof ric === 'function') {
+    ric(warmLater, { timeout: 2500 });
+  } else {
+    window.setTimeout(warmLater, 1200);
+  }
 
   if (config.skipStrike) {
     revealExperience(window.innerWidth * 0.5, window.innerHeight * 0.9);
