@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070504" />
+    <title>LIT RAVE — Strike Once</title>
+    <meta name="description" content="LIT RAVE · 28 DEC · HIGHSTREET, VI · LAGOS. Strike once to ignite your invitation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Unbounded:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Instant pitch-black first paint before stylesheets load */
+      html, body {
+        margin: 0;
+        background: #070504;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body class="is-dark">
+    <!-- Subtle touch ember trail & spark burst canvas -->
+    <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+    <!-- Single light source ambient field driven by scroll --temp -->
+    <div class="ambient-field" aria-hidden="true">
+      <div class="ambient-heat-layer"></div>
+      <div class="ambient-light-source"></div>
+    </div>
+
+    <!-- Ignition radial bloom transition layer -->
+    <div id="ignition-flash" class="ignition-flash" aria-hidden="true"></div>
+
+    <!-- Persistent Top Bar -->
+    <header class="top-chrome">
+      <img
+        src="/assets/stayreal-staylit-logo.png"
+        alt="StayReal StayLit"
+        class="brand-emblem"
+        width="40"
+        height="40"
+      />
+      <button
+        id="sound-toggle"
+        class="sound-toggle is-on"
+        type="button"
+        aria-pressed="true"
+        aria-label="Toggle sound"
+      >
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="sound-toggle-label">SOUND ON</span>
+      </button>
+    </header>
+
+    <!-- SCREEN 1: DARK (THE LOADER & STRIKE STRIP) -->
+    <section id="screen-dark" class="screen-dark" aria-label="Strike once to enter">
+      <div class="dark-glow" aria-hidden="true"></div>
+      <div class="strike-zone">
+        <p id="strike-hint" class="strike-hint">swipe to light it</p>
+        <div
+          id="strike-strip"
+          class="strike-strip"
+          role="button"
+          tabindex="0"
+          aria-label="Strike once — swipe or tap to light the page"
+        >
+          <div class="strike-track" aria-hidden="true"></div>
+          <div id="strike-spark" class="strike-spark" aria-hidden="true"></div>
+          <span class="strike-label">STRIKE ONCE.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTINUOUS SCROLL EXPERIENCE (SCREENS 2 TO 6) -->
+    <main id="experience-flow" class="experience-flow" hidden>
+      <!-- SCREEN 2: IGNITION (HANGING MAN PORTAL + CHROME WORDMARK) -->
+      <section id="screen-ignition" class="stage stage-ignition" aria-label="LIT RAVE Ignition">
+        <div class="portal-backdrop" aria-hidden="true">
+          <img
+            src="/assets/portal-hanging-man.jpg"
+            alt=""
+            class="portal-image"
+            decoding="async"
+          />
+          <!-- Heat-gas shimmer (vision through fire air, not flames) -->
+          <div class="portal-heatwave"></div>
+          <div class="portal-dust"></div>
+          <div class="portal-scrim"></div>
+          <div class="portal-flare"></div>
+          <svg class="portal-filter-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <filter id="heat-haze" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.011 0.035"
+                  numOctaves="3"
+                  seed="7"
+                  result="noise"
+                >
+                  <animate
+                    attributeName="baseFrequency"
+                    values="0.011 0.035;0.016 0.048;0.009 0.03;0.011 0.035"
+                    dur="9s"
+                    repeatCount="indefinite"
+                  />
+                </feTurbulence>
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="14"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="ignition-content">
+          <!-- Custom Chrome LIT RAVE Wordmark -->
+          <div class="wordmark-wrap">
+            <svg
+              viewBox="0 0 752 296"
+              class="wordmark-svg"
+              role="img"
+              aria-label="LIT RAVE"
+            >
+              <defs>
+                <g id="lit-shapes">
+                  <path d="M 0 0 H 90 V 125 H 310 V 186 H 34 A 34 34 0 0 1 0 152 Z"></path>
+                  <rect x="330" y="0" width="90" height="186"></rect>
+                  <path d="M 440 0 H 751 V 60 H 640 V 186 H 550 V 60 H 440 Z"></path>
+                </g>
+                <g id="rave-shapes">
+                  <path
+                    fill-rule="evenodd"
+                    d="M 1 201 H 158 A 18 18 0 0 1 176 219 V 255 A 18 18 0 0 1 158 273 L 176 294 H 122 L 104 275 H 47 V 294 H 1 Z M 47 233 V 245 H 124 A 6 6 0 0 0 130 239 A 6 6 0 0 0 124 233 Z"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    d="M 209 201 H 350 A 18 18 0 0 1 368 219 V 294 H 322 V 283 H 237 V 294 H 191 V 219 A 18 18 0 0 1 209 201 Z M 237 236 V 247 H 322 V 236 Z"
+                  ></path>
+                  <path d="M 375 201 H 427 L 457 262 H 482 L 511 201 H 563 L 519 294 H 420 Z"></path>
+                  <path
+                    d="M 590 201 H 750 V 225 H 618 V 233 H 750 V 261 H 618 V 269 H 750 V 294 H 590 A 18 18 0 0 1 572 276 V 219 A 18 18 0 0 1 590 201 Z"
+                  ></path>
+                </g>
+                <linearGradient id="lit-shader" x1="0%" y1="0%" x2="12%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"></stop>
+                  <stop offset="44%" stop-color="#f7f1e8"></stop>
+                  <stop offset="62%" stop-color="#dfd3c3"></stop>
+                  <stop offset="82%" stop-color="#fff0d6"></stop>
+                  <stop offset="100%" stop-color="#ffc168"></stop>
+                </linearGradient>
+                <linearGradient id="rave-shader" x1="0%" y1="0%" x2="8%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"></stop>
+                  <stop offset="48%" stop-color="#f6efe5"></stop>
+                  <stop offset="76%" stop-color="#f7d5a5"></stop>
+                  <stop offset="100%" stop-color="#ffaa44"></stop>
+                </linearGradient>
+                <linearGradient id="flare-streak" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#ff6a00" stop-opacity="0"></stop>
+                  <stop offset="28%" stop-color="#ffb85c" stop-opacity="0.5"></stop>
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.98"></stop>
+                  <stop offset="72%" stop-color="#ffb85c" stop-opacity="0.5"></stop>
+                  <stop offset="100%" stop-color="#ff6a00" stop-opacity="0"></stop>
+                </linearGradient>
+                <filter id="ember-bloom" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="16"></feGaussianBlur>
+                </filter>
+                <filter id="motion-wide" x="-35%" y="-25%" width="170%" height="150%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="26 0.9"></feGaussianBlur>
+                </filter>
+              </defs>
+              <g opacity="0.52" filter="url(#ember-bloom)" fill="#e85d04">
+                <use href="#lit-shapes"></use>
+                <use href="#rave-shapes"></use>
+              </g>
+              <g opacity="0.48" filter="url(#motion-wide)" fill="#f5a623" transform="translate(-12, 0)">
+                <use href="#lit-shapes"></use>
+                <use href="#rave-shapes"></use>
+              </g>
+              <use href="#lit-shapes" fill="url(#lit-shader)" stroke="rgba(255,255,255,0.72)" stroke-width="1.2"></use>
+              <use href="#rave-shapes" fill="url(#rave-shader)" stroke="rgba(255,245,230,0.68)" stroke-width="1.1"></use>
+              <g style="mix-blend-mode: screen;">
+                <ellipse cx="735" cy="8" rx="140" ry="3.2" fill="url(#flare-streak)" opacity="0.92"></ellipse>
+                <ellipse cx="42" cy="186" rx="135" ry="2.6" fill="url(#flare-streak)" opacity="0.82"></ellipse>
+              </g>
+            </svg>
+          </div>
+
+          <p class="ignition-sub">You struck it. Now it's lit.</p>
+
+          <div class="scroll-cue">
+            <span>KEEP GOING. IT GETS HOTTER.</span>
+            <div class="scroll-cue-line" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: THE INVITATION -->
+      <section id="screen-invitation" class="stage stage-invitation reveal-stage" aria-label="The Invitation">
+        <div class="stage-inner">
+          <h2 class="section-eyebrow reveal-item">YOU'RE INVITED.</h2>
+          <div class="invitation-beats">
+            <p class="thermal-line invite-beat">Some nights start with a spark.</p>
+            <p class="thermal-line invite-beat">This one started with your hand.</p>
+            <p class="thermal-line invite-beat">
+              Before the year goes out, LITGANG is lighting it up one last time.
+            </p>
+            <p class="thermal-line invite-beat">One night. One room. Everybody burning.</p>
+            <p class="thermal-line invite-beat">Consider this your invitation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: THE SOUNDS -->
+      <section id="screen-sounds" class="stage stage-sounds reveal-stage" aria-label="The Sounds">
+        <div class="stage-inner sounds-inner">
+          <h2 class="sounds-eyebrow reveal-item">FIVE SOUNDS. ONE ROOM.</h2>
+          <ul class="genre-list" aria-label="Music genres">
+            <li class="thermal-line genre-beat" data-genre="0">AFROBEAT</li>
+            <li class="thermal-line genre-beat" data-genre="1">AFROHOUSE</li>
+            <li class="thermal-line genre-beat" data-genre="2">MARA</li>
+            <li class="thermal-line genre-beat" data-genre="3">GQOM</li>
+            <li class="thermal-line genre-beat" data-genre="4">AMAPIANO</li>
+          </ul>
+          <p class="sounds-close reveal-item">All night. Zero cold spots.</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: THE CLOSE (PRESS & HOLD -> BACKLIT SILHOUETTE + GLOWING FACE PAYOFF) -->
+      <section id="screen-close" class="stage stage-close reveal-stage" aria-label="The Close">
+        <!-- Rising fire from under the page during hold -->
+        <div id="hold-rise" class="hold-rise" aria-hidden="true">
+          <div class="hold-rise-glow"></div>
+          <div class="hold-rise-tongues"></div>
+        </div>
+        <!-- Existing radial lighting flood -->
+        <div id="hold-flood" class="hold-flood" aria-hidden="true"></div>
+
+        <!-- Silhouette + Glowing Neon Face Payoff Backdrop (reveals after hold completes) -->
+        <div class="payoff-backdrop" aria-hidden="true">
+          <img
+            src="/assets/silhouette-backlit.jpg"
+            alt=""
+            class="payoff-silhouette"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="/assets/neon-doodle-face.png"
+            alt=""
+            class="payoff-face"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="payoff-scrim"></div>
+        </div>
+
+        <!-- Pre-hold CTA -->
+        <div class="close-prompt">
+          <h2 class="close-heading">ONE STRIKE WAS ALL IT TOOK.</h2>
+          <div class="hold-wrap">
+            <p id="hold-hint" class="hold-hint">Press and hold.</p>
+            <div class="hold-ring">
+              <button id="lit-button" class="lit-btn" type="button">
+                <span class="lit-btn-fill" aria-hidden="true"></span>
+                <span id="lit-button-label" class="lit-btn-label">LIGHT ME UP.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-hold Payoff Copy -->
+        <div class="close-payoff" aria-live="polite">
+          <h2 class="payoff-heading">SEE YOU ON THE 28TH.</h2>
+          <p class="payoff-meta">LIT RAVE &middot; 28 DEC &middot; HIGHSTREET, VI</p>
+          <p class="payoff-brand">STAYREAL &middot; STAYLIT</p>
+        </div>
+      </section>
+
+      <!-- Subtle bottom temperature meter -->
+      <div class="temp-meter" aria-hidden="true">
+        <div id="temp-bar" class="temp-bar"></div>
+      </div>
+    </main>
+
+    <!-- POST-EVENT VIEW (AFTER 28 DECEMBER 2026) -->
+    <section id="view-post-event" class="state-screen" hidden aria-label="Event concluded">
+      <div class="state-glow" aria-hidden="true"></div>
+      <div class="state-inner">
+        <img src="/assets/stayreal-staylit-logo.png" alt="StayReal StayLit" class="state-logo" />
+        <h1 class="state-heading">THAT WAS LIT.</h1>
+        <p class="state-sub">See you at the next one.</p>
+        <p class="state-meta">LIT RAVE &middot; 28 DEC &middot; HIGHSTREET, VI</p>
+      </div>
+    </section>
+
+    <!-- LOAD FAILURE VIEW -->
+    <section id="view-error" class="state-screen" hidden aria-label="Load error">
+      <div class="state-inner">
+        <img src="/assets/stayreal-staylit-logo.png" alt="StayReal StayLit" class="state-logo is-dim" />
+        <h1 class="state-heading is-muted">The flame went out.</h1>
+        <p class="state-sub is-dim">Strike again.</p>
+        <button id="retry-button" class="retry-btn" type="button">STRIKE AGAIN.</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
